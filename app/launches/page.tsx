@@ -95,10 +95,13 @@ export default async function LaunchesPage() {
 
   items.sort((a, b) => (a.dateISO < b.dateISO ? 1 : a.dateISO > b.dateISO ? -1 : 0));
 
-  const newestMonth = items.length > 0 ? items[0].dateISO.slice(0, 7) : null;
-  const thisMonthCount = newestMonth
-    ? items.filter((i) => i.dateISO.startsWith(newestMonth)).length
-    : 0;
+  const now = new Date();
+  const currentMonth = `${now.getUTCFullYear()}-${String(
+    now.getUTCMonth() + 1
+  ).padStart(2, "0")}`;
+  const thisMonthCount = items.filter((i) =>
+    i.dateISO.startsWith(currentMonth)
+  ).length;
 
   const loadError = launchesRes.error && items.length === 0;
 
@@ -179,7 +182,7 @@ export default async function LaunchesPage() {
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
-            <h2 className="text-xl font-semibold">B for Brief</h2>
+            <h2 className="text-xl font-semibold">The B4Bots Brief</h2>
             <p className="mt-2 text-sm leading-6 text-white/65">
               One short email a month: the launches that mattered and how the
               Index moved. The feed above is the source — the Brief is the
